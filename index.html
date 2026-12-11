@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pong Neon Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <header class="hud">
+      <div class="player-info p1">
+        <span class="label" id="p1-label">JOGADOR 1</span>
+        <span class="score" id="p1-score">0</span>
+      </div>
+
+      <div class="hud-center">
+        <button id="sound-btn" class="icon-btn" title="Alternar Som" aria-label="Alternar Som">🔊</button>
+        <button id="pause-btn" class="icon-btn" title="Pausar (Espaço)" aria-label="Pausar">⏸️</button>
+        <button id="menu-btn" class="icon-btn" title="Menu Principal" aria-label="Menu">🏠</button>
+      </div>
+
+      <div class="player-info p2">
+        <span class="score" id="p2-score">0</span>
+        <span class="label" id="p2-label">CPU</span>
+      </div>
+    </header>
+
+    <main class="canvas-container">
+      <canvas id="pongCanvas" width="900" height="540"></canvas>
+
+      <!-- Tela Inicial / Menu -->
+      <div id="start-overlay" class="overlay active">
+        <h1 class="neon-title">PONG <span>NEON</span></h1>
+        
+        <div class="menu-group">
+          <label>Modo de Jogo</label>
+          <div class="btn-group" id="mode-select">
+            <button class="option-btn active" data-mode="1p">1 Jogador (vs CPU)</button>
+            <button class="option-btn" data-mode="2p">2 Jogadores (Local)</button>
+          </div>
+        </div>
+
+        <div class="menu-group" id="difficulty-group">
+          <label>Dificuldade da CPU</label>
+          <div class="btn-group" id="diff-select">
+            <button class="option-btn" data-diff="easy">Fácil</button>
+            <button class="option-btn active" data-diff="medium">Médio</button>
+            <button class="option-btn" data-diff="hard">Difícil</button>
+          </div>
+        </div>
+
+        <div class="menu-group">
+          <label>Pontos para Vencer</label>
+          <div class="btn-group" id="points-select">
+            <button class="option-btn" data-points="5">5</button>
+            <button class="option-btn active" data-points="7">7</button>
+            <button class="option-btn" data-points="11">11</button>
+          </div>
+        </div>
+
+        <button id="start-btn" class="primary-btn">JOGAR</button>
+
+        <div class="controls-hint">
+          <p><strong>1P:</strong> W/S, Setas, Mouse ou Toque</p>
+          <p><strong>2P:</strong> J1 (W/S) • J2 (Setas ↑/↓) • Pausa (Espaço)</p>
+        </div>
+      </div>
+
+      <!-- Tela de Pausa -->
+      <div id="pause-overlay" class="overlay">
+        <h2 class="neon-subtitle">JOGO PAUSADO</h2>
+        <button id="resume-btn" class="primary-btn">CONTINUAR</button>
+      </div>
+
+      <!-- Tela de Fim de Jogo -->
+      <div id="gameover-overlay" class="overlay">
+        <h2 class="neon-title" id="winner-text">JOGADOR 1 VENCEU!</h2>
+        <p class="final-score" id="final-score-text">7 - 3</p>
+        <div class="btn-row">
+          <button id="restart-btn" class="primary-btn">JOGAR NOVAMENTE</button>
+          <button id="back-menu-btn" class="secondary-btn">MENU</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
